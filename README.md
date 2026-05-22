@@ -1,5 +1,9 @@
 # groundtruth-rag
 
+[![CI](https://github.com/umpmlv/groundtruth-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/umpmlv/groundtruth-rag/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)
+
 > Production RAG pipelines that don't hallucinate — every fact traces to a source.
 
 ![groundtruth-rag demo: requests resolved against a catalog, every selected item linked to its source, with a deterministic gate that rejects unbacked numbers](docs/demo-preview.png)
