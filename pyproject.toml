@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "groundtruth-rag"
+version = "0.1.0"
+description = "Trustworthy RAG with a deterministic anti-hallucination gate — every fact traces to a source."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Juliu (umpmlv)" }]
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+embeddings = ["sentence-transformers>=2.2", "torch>=2.0"]
+llm = ["anthropic>=0.39"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

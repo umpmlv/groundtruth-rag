@@ -1,0 +1,13 @@
+# Optional dependencies. None of these are needed for the offline demo or tests.
+
+# Higher-quality semantic embeddings via the e5-small model.
+# Enables groundtruth.index.e5_encoder(). Pulls in torch (~hundreds of MB) and
+# downloads the model (~470 MB) on first use. The default hashing encoder needs
+# none of this.
+sentence-transformers>=2.2
+torch>=2.0
+
+# Real LLM generation via the Anthropic SDK.
+# Enables groundtruth.llm.AnthropicClient (reads ANTHROPIC_API_KEY).
+# The default StubClient runs the pipeline fully offline without this.
+anthropic>=0.39

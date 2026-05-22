@@ -1,0 +1,2 @@
+# Core runtime — this is all you need to run `python -m groundtruth.demo` and pytest.
+numpy>=1.24
