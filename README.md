@@ -143,11 +143,42 @@ pip install -r requirements-optional.txt
 
 ## Ingestion is pluggable
 
-The example ships **pre-structured synthetic data** (`examples/catalog.jsonl`).
+The offline demo ships **pre-structured synthetic data** (`examples/catalog.jsonl`).
 In production, the ingestion layer can be any scraper, ETL job, or web-data API:
 its only job is to emit `groundtruth.schema.Record` objects. Retrieval,
 generation, and the gate are all downstream of that schema and do not care where
-the records came from.
+the records came from — `product_family` is a free-form slug, so the same
+pipeline ingests laptops or pumps as readily as transformers.
+
+## Live ingestion: Bright Data + a grounded extractor
+
+`groundtruth.sources` ships a real ingestion adapter that pulls **live web pages**
+into the catalog and grounds every fact in them:
+
+```bash
+export BRIGHTDATA_API_KEY=...      # Bright Data API token
+export BRIGHTDATA_ZONE=web_unlocker1
+export ANTHROPIC_API_KEY=...       # extraction LLM
+
+python -m groundtruth.ingest --url https://shop.example/catalog \
+    --out examples/live_catalog.jsonl
+```
+
+What happens, and why it stays trustworthy:
+
+1. **Fetch** — `BrightDataClient` calls the Bright Data Web Unlocker
+   (`POST /request`, `format=raw` + `data_format=markdown`) and gets clean
+   markdown for the page. Credentials are read from the environment, never code.
+2. **Extract (soft contract)** — an LLM proposes structured records, instructed to
+   copy every `source_fact` **verbatim** from the page.
+3. **Ground (hard contract)** — `sources.extract` then runs a deterministic check:
+   each proposed fact must appear, normalized, on the fetched page. Facts that
+   don't are dropped; a record with no grounded facts is discarded.
+
+This is the same anti-hallucination principle as the downstream gate, applied at
+ingestion: **nothing enters the catalog that isn't traceable to the live source.**
+The records it emits are ordinary `Record` objects, so the rest of the pipeline —
+including the gate — runs over live-scraped data unchanged.
 
 ## Notes
 

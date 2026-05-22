@@ -14,6 +14,9 @@ CONFIG_MODES = {"standard", "configurable", "custom_by_spec"}
 PRICE_STATUSES = {"fixed", "request", "absent"}
 SOURCE_KINDS = {"product_card", "subcategory_page", "summary_table"}
 CHUNK_KINDS = {"product_card", "category_capability"}
+# Illustrative only — NOT enforced. `product_family` is a free-form lowercase
+# slug so any domain can be ingested (laptops, pumps, ...); these are just the
+# families the bundled energy-equipment example happens to use.
 PRODUCT_FAMILIES = {
     "transformer",
     "substation",
